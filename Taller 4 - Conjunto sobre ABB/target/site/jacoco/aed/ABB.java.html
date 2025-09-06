@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ABB.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">labo4</a> &gt; <a href="index.source.html" class="el_package">aed</a> &gt; <span class="el_source">ABB.java</span></div><h1>ABB.java</h1><pre class="source lang-java linenums">package aed;
+// elem1.compareTo(elem2) devuelve un entero. Si es mayor a 0, entonces elem1 &gt; elem2
+
+public class ABB&lt;T extends Comparable&lt;T&gt;&gt; implements Conjunto&lt;T&gt; {
+    private Nodo _raiz;
+    private int _cardinal;
+
+    private class Nodo {
+        T valor;
+        Nodo izquierdo;
+        Nodo derecho;
+        Nodo padre;
+
+    
+<span class="fc" id="L15">        Nodo(T v) { </span>
+<span class="fc" id="L16">            valor = v;</span>
+<span class="fc" id="L17">            izquierdo = null;</span>
+<span class="fc" id="L18">            derecho = null;</span>
+<span class="fc" id="L19">            padre = null;</span>
+<span class="fc" id="L20">        }</span>
+        
+    }
+
+<span class="fc" id="L24">    public ABB() {</span>
+<span class="fc" id="L25">        _raiz = null;</span>
+<span class="fc" id="L26">        _cardinal = 0;</span>
+<span class="fc" id="L27">    }</span>
+
+    public int cardinal() {
+<span class="fc" id="L30">        return _cardinal;</span>
+    }
+
+    public T minimo(){
+<span class="fc" id="L34">        Nodo actual = _raiz ;</span>
+<span class="pc bpc" id="L35" title="1 of 4 branches missed.">        while (actual != null &amp;&amp; actual.izquierdo != null) {</span>
+<span class="fc" id="L36">            actual = actual.izquierdo;</span>
+        }
+<span class="fc" id="L38">        return actual.valor;</span>
+    }   
+
+    public T maximo(){
+<span class="fc" id="L42">        Nodo actual = _raiz ;</span>
+<span class="pc bpc" id="L43" title="1 of 4 branches missed.">        while (actual != null &amp;&amp; actual.derecho != null) {</span>
+<span class="fc" id="L44">            actual = actual.derecho;</span>
+        }
+<span class="fc" id="L46">        return actual.valor;</span>
+    }
+
+    public void insertar(T elem){
+<span class="fc" id="L50">        Nodo actual = _raiz;</span>
+<span class="fc" id="L51">        Nodo padre = actual;</span>
+<span class="fc" id="L52">        Nodo nuevo = new Nodo(elem);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (_raiz == null) {</span>
+<span class="fc" id="L54">            _raiz = nuevo ;</span>
+<span class="fc" id="L55">            _cardinal = 1;</span>
+<span class="fc" id="L56">        }else {</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            if(pertenece(elem) == false) {</span>
+<span class="fc" id="L58">                _cardinal += 1;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">                while (actual != null){</span>
+<span class="fc" id="L60">                    padre = actual;</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">                    if (elem.compareTo(actual.valor) &gt; 0) {</span>
+<span class="fc" id="L62">                        actual = actual.derecho;</span>
+<span class="fc" id="L63">                    }else {</span>
+<span class="fc" id="L64">                        actual = actual.izquierdo;</span>
+                    }  
+                }
+                  
+<span class="fc" id="L68">                nuevo.padre = padre;</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">                if (elem.compareTo(padre.valor) &gt; 0) {</span>
+<span class="fc" id="L70">                    padre.derecho = nuevo;</span>
+<span class="fc" id="L71">                }else {</span>
+<span class="fc" id="L72">                    padre.izquierdo = nuevo;</span>
+                }
+            }
+        }
+<span class="fc" id="L76">    }</span>
+
+    
+
+    public boolean pertenece(T elem){
+<span class="fc" id="L81">        boolean res = false;</span>
+<span class="fc" id="L82">        Nodo actual = _raiz;</span>
+<span class="pc bpc" id="L83" title="1 of 4 branches missed.">        while (actual != null || res != true){</span>
+<span class="fc bfc" id="L84" title="All 4 branches covered.">            if(actual == null || _cardinal == 0) {</span>
+<span class="fc" id="L85">                return false;</span>
+            }
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (elem.compareTo(actual.valor) == 0){</span>
+<span class="fc" id="L88">                return true;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">            } else if (elem.compareTo(actual.valor) &gt; 0) {</span>
+<span class="fc" id="L90">                actual = actual.derecho;</span>
+<span class="fc" id="L91">            }else {</span>
+<span class="fc" id="L92">                actual = actual.izquierdo;</span>
+            }
+        }
+
+<span class="nc" id="L96">        return res;</span>
+    }
+
+    public void eliminar(T elem){
+<span class="fc" id="L100">        Nodo elimiNodo = _raiz;</span>
+<span class="fc" id="L101">        Nodo elimiNodoPadre = _raiz;</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        if (pertenece(elem) == true) {</span>
+<span class="fc" id="L103">            _cardinal -= 1;</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">            while (elem.compareTo(elimiNodo.valor) != 0){</span>
+<span class="fc" id="L105">                elimiNodoPadre = elimiNodo ;</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">                if (elem.compareTo(elimiNodo.valor)&gt;0) {</span>
+<span class="fc" id="L107">                    elimiNodo = elimiNodo.derecho;</span>
+<span class="fc" id="L108">                }else {</span>
+<span class="fc" id="L109">                    elimiNodo = elimiNodo.izquierdo;</span>
+                }
+            }
+<span class="fc bfc" id="L112" title="All 2 branches covered.">            if (elem == _raiz.valor){</span>
+<span class="fc bfc" id="L113" title="All 4 branches covered.">                if (_raiz.izquierdo == null &amp;&amp; _raiz.derecho == null) {</span>
+<span class="fc" id="L114">                    _raiz = null ;</span>
+<span class="fc bfc" id="L115" title="All 4 branches covered.">                } else if (_raiz.izquierdo != null &amp;&amp; _raiz.derecho == null) {</span>
+<span class="fc" id="L116">                    _raiz = _raiz.izquierdo ;</span>
+<span class="pc bpc" id="L117" title="1 of 4 branches missed.">                } else if (_raiz.izquierdo == null &amp;&amp; _raiz.derecho != null){</span>
+<span class="fc" id="L118">                    _raiz = _raiz.derecho ;</span>
+                } 
+            
+<span class="fc" id="L121">            } else {</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">                if (elimiNodo.izquierdo == null &amp;&amp; elimiNodo.derecho==null){</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">                    if (elem.compareTo(elimiNodoPadre.valor) &gt; 0) {</span>
+<span class="fc" id="L124">                        elimiNodoPadre.derecho = null;</span>
+<span class="fc" id="L125">                    }else {</span>
+<span class="fc" id="L126">                        elimiNodoPadre.izquierdo = null;</span>
+                    }
+<span class="fc bfc" id="L128" title="All 4 branches covered.">                } else if (elimiNodo.izquierdo != null &amp;&amp; elimiNodo.derecho == null) {</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">                    if (elem.compareTo(elimiNodoPadre.valor) &gt; 0){</span>
+<span class="fc" id="L130">                        elimiNodoPadre.derecho = elimiNodo.izquierdo ;</span>
+<span class="fc" id="L131">                    }else {</span>
+<span class="fc" id="L132">                        elimiNodoPadre.izquierdo = elimiNodo.izquierdo ;</span>
+                    }
+<span class="pc bpc" id="L134" title="1 of 4 branches missed.">                } else if (elimiNodo.izquierdo == null &amp;&amp; elimiNodo.derecho != null) {</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">                    if (elem.compareTo(elimiNodoPadre.valor) &gt; 0){</span>
+<span class="fc" id="L136">                        elimiNodoPadre.derecho = elimiNodo.derecho ;</span>
+<span class="fc" id="L137">                    }else {</span>
+<span class="fc" id="L138">                        elimiNodoPadre.izquierdo = elimiNodo.derecho ;</span>
+                    }
+                }   
+            }
+<span class="fc bfc" id="L142" title="All 4 branches covered.">            if (elimiNodo.izquierdo != null &amp;&amp; elimiNodo.derecho!= null) {</span>
+<span class="fc" id="L143">                Nodo miniNodo = elimiNodo.derecho ;</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">                while (miniNodo.izquierdo != null) {</span>
+<span class="fc" id="L145">                    miniNodo = miniNodo.izquierdo;</span>
+                }
+<span class="fc" id="L147">                eliminar(miniNodo.valor);</span>
+<span class="fc" id="L148">                elimiNodo.valor = miniNodo.valor;</span>
+<span class="fc" id="L149">                _cardinal += 1;</span>
+            }
+        }
+<span class="fc" id="L152">    }</span>
+    
+
+
+    public String toString(){
+<span class="fc" id="L157">        String res = &quot;{&quot; ;</span>
+<span class="fc" id="L158">        java.util.List&lt;T&gt; a = new java.util.ArrayList&lt;&gt;(_cardinal);</span>
+<span class="fc bfc" id="L159" title="All 2 branches covered.">        while (_raiz != null) {</span>
+<span class="fc" id="L160">            T minimo = minimo();</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">            if (_cardinal != 1) {</span>
+<span class="fc" id="L162">                res += minimo + &quot;,&quot;;</span>
+<span class="fc" id="L163">            } else {</span>
+<span class="fc" id="L164">                res += minimo ;</span>
+            }
+<span class="fc" id="L166">            a.add(minimo);</span>
+<span class="fc" id="L167">            eliminar(minimo);</span>
+        }
+<span class="fc bfc" id="L169" title="All 2 branches covered.">        for (int i = 0 ; i &lt; a.size() ; i++){</span>
+<span class="fc" id="L170">            insertar(a.get(i));</span>
+        }
+<span class="fc" id="L172">        res += &quot;}&quot;;</span>
+<span class="fc" id="L173">        return res;</span>
+    }
+
+    private class ABB_Iterador implements Iterador&lt;T&gt; {
+        private Nodo _actual;
+
+<span class="fc" id="L179">        public ABB_Iterador() {</span>
+<span class="fc" id="L180">            _actual = null ;</span>
+<span class="fc" id="L181">        }</span>
+
+        public boolean haySiguiente() {            
+<span class="nc bnc" id="L184" title="All 2 branches missed.">            return _actual.derecho != null;</span>
+        }
+    
+        public T siguiente() {
+<span class="fc bfc" id="L188" title="All 2 branches covered.">            if (_actual == null){</span>
+<span class="fc" id="L189">                _actual = _raiz;</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">                while (_actual.izquierdo != null) {</span>
+<span class="fc" id="L191">                    _actual = _actual.izquierdo;</span>
+                }
+<span class="fc" id="L193">                return _actual.valor;</span>
+            } else { 
+<span class="fc bfc" id="L195" title="All 2 branches covered.">                if (_actual.derecho != null) {</span>
+<span class="fc" id="L196">                    _actual = _actual.derecho;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">                    while (_actual.izquierdo != null) {</span>
+<span class="fc" id="L198">                        _actual = _actual.izquierdo;</span>
+                    }
+<span class="fc" id="L200">                    return _actual.valor;</span>
+                } else {
+<span class="fc" id="L202">                    Nodo y = _actual.padre;</span>
+                    
+<span class="fc bfc" id="L204" title="All 2 branches covered.">                    if (_actual == y.izquierdo){</span>
+<span class="fc" id="L205">                        _actual = y;</span>
+<span class="fc" id="L206">                        return _actual.valor;</span>
+                    }
+<span class="pc bpc" id="L208" title="1 of 4 branches missed.">                    while (y!= null &amp;&amp; _actual==y.derecho){</span>
+<span class="fc" id="L209">                        _actual = y;</span>
+<span class="fc" id="L210">                        y = y.padre;</span>
+                    }
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">                    if (_actual == y.izquierdo) {</span>
+<span class="fc" id="L213">                        _actual=_actual.padre;</span>
+                    }
+<span class="fc" id="L215">                    return _actual.valor;</span>
+                }
+            }
+        }
+    }
+
+
+
+    public Iterador&lt;T&gt; iterador() {
+<span class="fc" id="L224">        return new ABB_Iterador();</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
